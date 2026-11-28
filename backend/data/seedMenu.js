@@ -1,0 +1,136 @@
+import { MenuItem } from "../models/MenuItem.js";
+
+export const DEFAULT_MENU_ITEMS = [
+  {
+    name: "Crispy Paneer Tikka",
+    description: "Char-grilled cottage cheese cubes marinated in spiced yogurt and mint chutney.",
+    price: 220,
+    category: "Starters",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "15 mins",
+    rating: 4.8,
+    emoji: "🧀",
+  },
+  {
+    name: "Loaded Garlic Bruschetta",
+    description: "Toasted sourdough topped with vine-ripened tomatoes, basil, and olive oil.",
+    price: 180,
+    category: "Starters",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "10 mins",
+    rating: 4.6,
+    emoji: "🥖",
+  },
+  {
+    name: "Pepper Chicken Bites",
+    description: "Tender boneless chicken tossed with crushed black pepper, garlic, and curry leaves.",
+    price: 260,
+    category: "Starters",
+    isVeg: false,
+    isAvailable: true,
+    prepTime: "18 mins",
+    rating: 4.7,
+    emoji: "🍗",
+  },
+  {
+    name: "Margherita Wood-Fired Pizza",
+    description: "Classic thin-crust pizza with San Marzano tomato sauce, mozzarella, and fresh basil.",
+    price: 320,
+    category: "Main Course",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "20 mins",
+    rating: 4.9,
+    emoji: "🍕",
+  },
+  {
+    name: "Butter Paneer & Garlic Naan",
+    description: "Creamy tomato-cashew gravy with soft paneer cubes, served with 2 buttered garlic naans.",
+    price: 340,
+    category: "Main Course",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "22 mins",
+    rating: 4.8,
+    emoji: "🍛",
+  },
+  {
+    name: "Herb Grilled Chicken Bowl",
+    description: "Herb-marinated chicken breast served over saffron rice and roasted seasonal veggies.",
+    price: 380,
+    category: "Main Course",
+    isVeg: false,
+    isAvailable: true,
+    prepTime: "25 mins",
+    rating: 4.7,
+    emoji: "🥗",
+  },
+  {
+    name: "Truffle Mushroom Pasta",
+    description: "Penne tossed in creamy parmesan sauce with sautéed wild mushrooms and herbs.",
+    price: 310,
+    category: "Main Course",
+    isVeg: true,
+    isAvailable: false,
+    prepTime: "18 mins",
+    rating: 4.5,
+    emoji: "🍝",
+  },
+  {
+    name: "Classic Cold Brew Tonic",
+    description: "Slow-steeped arabica cold brew over ice with a crisp citrus botanical fizz.",
+    price: 140,
+    category: "Beverages",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "5 mins",
+    rating: 4.6,
+    emoji: "🧋",
+  },
+  {
+    name: "Mango Mint Cooler",
+    description: "Fresh Alphonso mango purée shaken with crushed mint, lime juice, and sparkling water.",
+    price: 130,
+    category: "Beverages",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "5 mins",
+    rating: 4.8,
+    emoji: "🍹",
+  },
+  {
+    name: "Belgian Chocolate Lava Cake",
+    description: "Warm dark chocolate cake with a molten fudge center and vanilla bean ice cream.",
+    price: 190,
+    category: "Desserts",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "12 mins",
+    rating: 4.9,
+    emoji: "🍰",
+  },
+  {
+    name: "Classic Tiramisu Cup",
+    description: "Espresso-soaked sponge layered with whipped mascarpone cream and cocoa dust.",
+    price: 210,
+    category: "Desserts",
+    isVeg: true,
+    isAvailable: true,
+    prepTime: "8 mins",
+    rating: 4.7,
+    emoji: "🍮",
+  },
+];
+
+/**
+ * Seeds initial menu items when the collection is empty.
+ */
+export async function ensureSeedMenu() {
+  const count = await MenuItem.countDocuments();
+  if (count === 0) {
+    await MenuItem.insertMany(DEFAULT_MENU_ITEMS);
+    console.log(`[seed] Inserted ${DEFAULT_MENU_ITEMS.length} default menu items.`);
+  }
+}
