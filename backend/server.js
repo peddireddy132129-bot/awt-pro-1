@@ -44,7 +44,7 @@ app.get("/", (_req, res) => {
   });
 });
 
-app.get("/api/health", (_req, res) => {
+const healthHandler = (_req, res) => {
   const states = ["disconnected", "connected", "connecting", "disconnecting"];
   res.json({
     status: "ok",
@@ -52,11 +52,19 @@ app.get("/api/health", (_req, res) => {
     database: states[mongoose.connection.readyState] || "unknown",
     timestamp: new Date().toISOString(),
   });
-});
+};
+
+app.get("/api/health", healthHandler);
+app.get("/health", healthHandler);
 
 app.use("/api/auth", authRoutes);
 app.use("/api/menu", menuRoutes);
 app.use("/api/orders", orderRoutes);
+
+// Fallback mounts in case VITE_API_URL is configured without /api suffix
+app.use("/auth", authRoutes);
+app.use("/menu", menuRoutes);
+app.use("/orders", orderRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ message: "API route not found" });
